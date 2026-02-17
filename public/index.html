@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebGL Snake | Flask + Vanilla JS</title>
+  <meta name="description"
+    content="Interactive 3D snake animation built with Three.js and WebGL, featuring procedural curve generation and adaptive quality settings" />
+  <meta name="keywords" content="threejs, webgl, animation, snake, procedural, 3d, graphics" />
+  <meta name="author" content="Codrops" />
+  <link rel="icon" type="image/svg+xml" href="https://tympanus.net/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="https://tympanus.net/favicon/favicon.ico" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script>
+    document.documentElement.className = 'js';
+  </script>
+</head>
+
+<body class="demo-1">
+  <noscript>
+    <div style="padding: 2rem; text-align: center; color: #fff; background: #000">
+      <h1>JavaScript Required</h1>
+      <p>This demo requires JavaScript and WebGL support.</p>
+      <p>Please enable JavaScript and use a modern browser.</p>
+    </div>
+  </noscript>
+  <div id="sizer" aria-hidden="true"></div>
+  <main>
+
+    <div class="content"></div>
+  </main>
+
+  <!-- Three.js from CDN -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <!-- Simplex Noise from CDN -->
+  <script type="module">
+    import { createNoise2D } from 'https://cdn.jsdelivr.net/npm/simplex-noise@4.0.3/dist/esm/simplex-noise.js';
+    window.createNoise2D = createNoise2D;
+  </script>
+
+  <!-- Main Application -->
+  <script type="module" src="/js/main.js"></script>
+</body>
+
+</html>

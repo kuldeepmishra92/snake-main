@@ -1,0 +1,29 @@
+{
+    "version": 2,
+    "builds": [
+        {
+            "src": "api/index.py",
+            "use": "@vercel/python"
+        }
+    ],
+    "routes": [
+        {
+            "src": "/api/(.*)",
+            "dest": "api/index.py"
+        },
+        {
+            "src": "/(.*\\.(css|js|html|glsl|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot))",
+            "dest": "public/$1"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "public/index.html"
+        }
+    ],
+    "rewrites": [
+        {
+            "source": "/(.*)",
+            "destination": "/api/index.py"
+        }
+    ]
+}
